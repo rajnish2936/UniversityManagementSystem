@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universitymanagementsystem.TeacherMainFormController">
+   <children>
+      <AnchorPane fx:id="main_form" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <BorderPane layoutX="83.0" layoutY="109.0" prefHeight="600.0" prefWidth="1100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <left>
+                  <AnchorPane prefHeight="600.0" prefWidth="217.0" styleClass="main-bg" stylesheets="@mainform.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <FontAwesomeIcon fill="WHITE" glyphName="USER" layoutX="85.0" layoutY="88.0" size="5em" />
+                        <Label fx:id="greet_name" layoutX="52.0" layoutY="104.0" text="Welcome, Admin" textFill="WHITE">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="14.0" layoutY="147.0" text="Teacher ID:" textFill="WHITE">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="teacher_id" layoutX="85.0" layoutY="147.0" prefHeight="19.0" prefWidth="115.0" text="-----" textFill="WHITE">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Button fx:id="addStudent_btn" layoutX="9.0" layoutY="191.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="40.0" prefWidth="200.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Add Students" />
+                        <Button fx:id="subjectHandle_btn" layoutX="9.0" layoutY="242.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="40.0" prefWidth="200.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Subjects handle" />
+                        <Button fx:id="logout_btn" layoutX="9.0" layoutY="517.0" mnemonicParsing="false" onAction="#logoutBtn" styleClass="nav-btn" stylesheets="@mainform.css" textFill="WHITE" AnchorPane.bottomAnchor="12.0" AnchorPane.leftAnchor="9.0">
+                           <graphic>
+                              <FontAwesomeIcon fill="WHITE" glyphName="SIGN_OUT" size="2em" />
+                           </graphic>
+                        </Button>
+                        <Label layoutX="58.0" layoutY="523.0" text="Sign Out" textFill="WHITE" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="58.0">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </left>
+               <top>
+                  <AnchorPane prefHeight="37.0" prefWidth="1100.0" stylesheets="@mainform.css" BorderPane.alignment="CENTER">
+                     <styleClass>
+                        <String fx:value="main-bg" />
+                        <String fx:value="shadow" />
+                     </styleClass>
+                     <children>
+                        <Label fx:id="current_form" layoutX="14.0" layoutY="9.0" text="Add Students Form" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane fx:id="addStudents_form" layoutX="14.0" layoutY="14.0" prefHeight="563.0" prefWidth="883.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="14.0" layoutY="13.0" prefHeight="537.0" prefWidth="303.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="15.0">
+                                 <styleClass>
+                                    <String fx:value="white-bg" />
+                                    <String fx:value="radius" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <Label layoutX="65.0" layoutY="52.0" text="Course:" />
+                                    <ComboBox fx:id="addstudents_course" layoutX="115.0" layoutY="47.0" onAction="#addStudentsStudentNumber" prefWidth="150.0" promptText="Choose..." />
+                                    <Label layoutX="79.0" layoutY="88.0" text="Year:" />
+                                    <ComboBox fx:id="addstudents_year" layoutX="115.0" layoutY="84.0" onAction="#addStudentsStudentNumber" prefWidth="150.0" promptText="Choose..." />
+                                    <Label layoutX="46.0" layoutY="125.0" text="Student ID:" />
+                                    <ComboBox fx:id="addstudents_studentID" layoutX="115.0" layoutY="120.0" onAction="#addStudentsDisplayFields" prefWidth="150.0" promptText="Choose..." />
+                                    <Label layoutX="51.0" layoutY="158.0" text="Full Name:" />
+                                    <Label fx:id="addstudents_label_fullName" layoutX="115.0" layoutY="158.0" prefHeight="17.0" prefWidth="189.0" text="----------" />
+                                    <Label layoutX="65.0" layoutY="185.0" text="Gender:" />
+                                    <Label fx:id="addstudents_label_gender" layoutX="117.0" layoutY="185.0" prefHeight="17.0" prefWidth="189.0" text="----------" />
+                                    <Label layoutX="55.0" layoutY="212.0" text="Semester:" />
+                                    <Label fx:id="addstudents_label_semester" layoutX="115.0" layoutY="212.0" prefHeight="17.0" prefWidth="189.0" text="----------" />
+                                    <Label layoutX="82.0" layoutY="239.0" text="Year:" />
+                                    <Label fx:id="addstudents_label_year" layoutX="117.0" layoutY="239.0" prefHeight="17.0" prefWidth="189.0" text="----------" />
+                                    <Label layoutX="71.0" layoutY="266.0" text="Course:" />
+                                    <Label fx:id="addstudents_label_course" layoutX="120.0" layoutY="266.0" prefHeight="17.0" prefWidth="189.0" text="----------" />
+                                    <Button fx:id="addstudents_addBtn" layoutX="47.0" layoutY="376.0" mnemonicParsing="false" onAction="#addStudentsAddBtn" prefHeight="36.0" prefWidth="97.0" styleClass="btn" stylesheets="@mainform.css" text="Add" />
+                                    <Button fx:id="addstudents_clearBtn" layoutX="175.0" layoutY="376.0" mnemonicParsing="false" onAction="#addStudentClearBtn" prefHeight="36.0" prefWidth="97.0" styleClass="btn" stylesheets="@mainform.css" text="Clear" />
+                                    <Button fx:id="addstudents_removeBtn" layoutX="175.0" layoutY="430.0" mnemonicParsing="false" onAction="#addStudentsRemoveBtn" prefHeight="36.0" prefWidth="97.0" styleClass="btn" stylesheets="@mainform.css" text="Remove" />
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="334.0" layoutY="13.0" prefHeight="537.0" prefWidth="535.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="335.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="15.0">
+                                 <styleClass>
+                                    <String fx:value="white-bg" />
+                                    <String fx:value="radius" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <TableView fx:id="addstudents_tableView" layoutX="14.0" layoutY="19.0" onMouseClicked="#addStudentSelectitem" prefHeight="500.0" prefWidth="507.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="13.0" AnchorPane.topAnchor="15.0">
+                                      <columns>
+                                        <TableColumn fx:id="addstudents_col_studentID" prefWidth="70.0" text="Student ID" />
+                                        <TableColumn fx:id="addstudents_col_name" prefWidth="92.0" text="Name" />
+                                          <TableColumn fx:id="addstudents_col_gender" prefWidth="70.0" text="Gender" />
+                                          <TableColumn fx:id="addstudents_col_course" prefWidth="61.0" text="Course" />
+                                          <TableColumn fx:id="addstudents_col_year" prefWidth="63.0" text="Year" />
+                                          <TableColumn fx:id="addstudents_col_semester" minWidth="0.0" prefWidth="73.0" text="Semester" />
+                                          <TableColumn fx:id="addstudents_col_date" prefWidth="79.0" text="Date" />
+                                      </columns>
+                                       <columnResizePolicy>
+                                          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                       </columnResizePolicy>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="subjecthandle_form" layoutX="10.0" layoutY="10.0" prefHeight="573.0" prefWidth="893.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="14.0" layoutY="13.0" prefHeight="537.0" prefWidth="303.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="15.0">
+                                 <styleClass>
+                                    <String fx:value="white-bg" />
+                                    <String fx:value="radius" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <Label layoutX="66.0" layoutY="82.0" text="Subject:" />
+                                    <ComboBox fx:id="subjecthandle_subject" layoutX="118.0" layoutY="77.0" prefWidth="150.0" promptText="Choose..." />
+                                    <Label layoutX="35.0" layoutY="46.0" text="Subject Code:" />
+                                    <ComboBox fx:id="subjecthandle_code" layoutX="118.0" layoutY="41.0" onAction="#subjectHandleSubjectList" prefWidth="150.0" promptText="Choose..." />
+                                    <Label layoutX="73.0" layoutY="118.0" text="Status:" />
+                                    <ComboBox fx:id="subjecthandle_status" layoutX="119.0" layoutY="113.0" prefWidth="150.0" promptText="Choose..." />
+                                    <Button fx:id="subjecthandle_addBtn" layoutX="39.0" layoutY="163.0" mnemonicParsing="false" onAction="#subjectHandleAddBtn" prefHeight="36.0" prefWidth="97.0" styleClass="btn" stylesheets="@mainform.css" text="Add" />
+                                    <Button fx:id="subjecthandle_clearBtn" layoutX="167.0" layoutY="163.0" mnemonicParsing="false" onAction="#subjectHandleClearBtn" prefHeight="36.0" prefWidth="97.0" styleClass="btn" stylesheets="@mainform.css" text="Clear" />
+                                    <Button fx:id="subjecthandle_removeBtn" layoutX="167.0" layoutY="217.0" mnemonicParsing="false" onAction="#subjectHandleRemoveBtn" prefHeight="36.0" prefWidth="97.0" styleClass="btn" stylesheets="@mainform.css" text="Remove" />
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="334.0" layoutY="13.0" prefHeight="537.0" prefWidth="535.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="335.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="15.0">
+                                 <styleClass>
+                                    <String fx:value="white-bg" />
+                                    <String fx:value="radius" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <TableView fx:id="subjecthandle_tableView" layoutX="14.0" layoutY="19.0" onMouseClicked="#subjectHandleSelectItem" prefHeight="500.0" prefWidth="507.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="13.0" AnchorPane.topAnchor="15.0">
+                                       <columns>
+                                          <TableColumn fx:id="subjecthandle_col_subjectCode" text="Subject Code" />
+                                          <TableColumn fx:id="subjecthandle_col_subjectName" prefWidth="93.0" text="Subject Name" />
+                                          <TableColumn fx:id="subjecthandle_col_dateInsert" prefWidth="70.0" text="Date Insert" />
+                                          <TableColumn fx:id="subjecthandle_col_status" prefWidth="48.0" text="Status" />
+                                       </columns>
+                                       <columnResizePolicy>
+                                          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                       </columnResizePolicy>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>
